@@ -1,0 +1,12 @@
+name = "life-sorted-live"
+main = "src/worker.js"
+compatibility_date = "2026-12-26"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/", "/admin", "/api/*", "/planner", "/planner/", "/planner/actions", "/health"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "life-sorted-live"
