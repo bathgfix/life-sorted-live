@@ -10809,6 +10809,52 @@ header .planner-header-actions>button.planner-side-quick-shortcut{
   }
 }
 
+
+/* Side-view tablet, keyboard open: Add/Edit event box only.
+   The middle scroll area was collapsing to nothing, leaving only
+   the title and Add event/Cancel. Give the box the full visible
+   height above the keyboard, slim its head/foot in this view
+   only, and let the fields area take all remaining space and
+   scroll inside itself. Nothing else changes. */
+@media (orientation:landscape) and (pointer:coarse) and (min-width:481px){
+  .event-sheet-overlay{
+    padding-top:6px !important;
+    padding-bottom:6px !important;
+  }
+  .event-sheet-overlay .event-sheet-box{
+    height:min(calc(var(--vvh,100dvh) - 12px),calc(100dvh - 12px)) !important;
+    max-height:min(calc(var(--vvh,100dvh) - 12px),calc(100dvh - 12px)) !important;
+  }
+  .event-sheet-overlay .event-sheet-head{
+    padding-top:8px !important;
+    padding-bottom:2px !important;
+  }
+  .event-sheet-overlay .event-sheet-head button{
+    width:36px !important;
+    height:36px !important;
+  }
+  .event-sheet-overlay .event-sheet-box>div:nth-of-type(2){
+    flex:1 1 auto !important;
+    min-height:0 !important;
+  }
+  .event-sheet-overlay .event-sheet-scrollarea{
+    flex:1 1 auto !important;
+    min-height:0 !important;
+    max-height:none !important;
+    overflow-y:scroll !important;
+    overscroll-behavior:contain;
+    touch-action:pan-y;
+    -webkit-overflow-scrolling:touch;
+  }
+  .event-sheet-overlay .event-sheet-box>div:last-of-type{
+    flex:0 0 auto !important;
+    padding-top:6px !important;
+    padding-bottom:8px !important;
+  }
+  .event-sheet-overlay .event-sheet-box>div:last-of-type button{
+    min-height:44px !important;
+  }
+}
 </style>
 <link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icon-192.png"><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js").catch(()=>{})</script></head>
 <body>
