@@ -120,7 +120,7 @@ export default {
 
       if(url.pathname==='/planner'||url.pathname==='/planner/'){
         if(!await session(req,db))return Response.redirect(url.origin+'/',302);
-        return env.ASSETS.fetch(new Request(url.origin+'/planner/index.html',req));
+        return env.ASSETS.fetch(new Request(url.origin+'/index.html',req));
       }
       if(url.pathname==='/planner/actions'&&req.method==='POST'){
         const s=await session(req,db); if(!s)return json({error:'Sign in first.'},401);
